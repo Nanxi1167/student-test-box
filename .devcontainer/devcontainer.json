@@ -1,0 +1,8 @@
+{
+  "name": "student-test-box",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "hostRequirements": {"cpus": 4},
+  "forwardPorts": [11434],
+  "postCreateCommand": "curl -fsSL https://ollama.com/install.sh | sh && (ollama serve >/tmp/ollama.log 2>&1 &) && sleep 5 && ollama pull qwen2.5:7b-instruct",
+  "postStartCommand": "nohup ollama serve >/tmp/ollama.log 2>&1 &"
+}
